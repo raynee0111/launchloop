@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {DEMO_ROWS,rowsToCsv,parseRows,optimize,response,experimentResult,sampleSize,createDecision,wilson} from '../src/decision-engine.mjs';
+test('CSV round trip',()=>assert.deepEqual(parseRows(rowsToCsv(DEMO_ROWS)),DEMO_ROWS));
+test('CSV rejects malformed lines',()=>assert.throws(()=>parseRows('wrong\n1,2')));
+test('budget conserved, constraints satisfied, weighted objective improved',()=>{for(const risk of [0,.5,1]){const r=optimize(DEMO_ROWS,10000,risk);assert.equal(r.after.spend,10000);for(const a of r.allocation)assert.ok(a.optimized>=a.min&&a.optimized<=a.max);assert.ok((1-risk)*r.after.mid+risk*r.after.low >= (1-risk)*r.before.mid+risk*r.before.low-1e-9);}});
+test('greedy optimum agrees with brute force on small budget',()=>{const rows=DEMO_ROWS.slice(0,2).map(x=>({...x,min:1,max:8,half:3}));const r=optimize(rows,10,.4);let best=-Infinity;for(let a=2;a<=8;a++){const value=[a,10-a].reduce((s,x,i)=>s+response(rows[i],x)*(.6+.4*rows[i].downside),0);best=Math.max(best,value);}assert.ok(Math.abs(best-(.6*r.after.mid+.4*r.after.low))<1e-9);});
+test('infeasible budget blocked',()=>{assert.throws(()=>optimize(DEMO_ROWS,1));assert.throws(()=>optimize(DEMO_ROWS,99999));});
+test('duplicate and invalid values blocked',()=>{assert.throws(()=>optimize([DEMO_ROWS[0],DEMO_ROWS[0]],1000));assert.throws(()=>optimize([{...DEMO_ROWS[0],half:0}],1000));});
+test('risk weighting increases downside objective relative to neutral',()=>assert.ok(optimize(DEMO_ROWS,10000,1).after.low>=optimize(DEMO_ROWS,10000,0).after.low));
+test('Wilson finite at boundaries',()=>{assert.equal(wilson(0,100).low,0);assert.equal(wilson(100,100).high,1);});
+test('invalid experiment counts rejected',()=>assert.throws(()=>wilson(101,100)));
+const x={controlN:10000,controlY:500,treatmentN:10000,treatmentY:850,mde:.01,randomized:true,fixedHorizon:true};
+test('positive evidence only eligible if design gates pass',()=>{assert.equal(experimentResult(x).verdict,'Eligible for human scale review');assert.equal(experimentResult({...x,randomized:false}).verdict,'Evidence gate blocked');assert.equal(experimentResult({...x,fixedHorizon:false}).verdict,'Evidence gate blocked');});
+test('negative lift detected',()=>assert.equal(experimentResult({...x,treatmentY:200}).verdict,'Evidence of harm — review'));
+test('equal rates are inconclusive with small sample',()=>assert.equal(experimentResult({...x,controlN:100,treatmentN:100,controlY:5,treatmentY:5}).verdict,'Inconclusive'));
+test('sample size reasonable and decreases for larger effect',()=>{assert.equal(sampleSize(.05,.01),8158);assert.ok(sampleSize(.05,.02)<8158);});
+test('decision record clones data and requires rationale',()=>{const result=optimize(DEMO_ROWS,10000);const args={result,rows:DEMO_ROWS,source:'synthetic',approval:'approved',note:'review before launch',id:'test'};const item=createDecision(args);assert.deepEqual(item.result,result);assert.notEqual(item.rows,DEMO_ROWS);assert.throws(()=>createDecision({...args,note:''}));});

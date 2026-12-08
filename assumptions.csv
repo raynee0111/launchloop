@@ -1,0 +1,5 @@
+channel,market,min,max,ceiling,half,downside,upside
+Instagram,US,500,6000,290,2500,0.72,1.22
+TikTok,US,500,5500,370,3400,0.55,1.35
+YouTube,US,300,4500,235,2100,0.82,1.16
+Instagram,UK,200,3500,170,1400,0.75,1.25

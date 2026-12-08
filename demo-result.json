@@ -1,0 +1,77 @@
+{
+  "source": "Synthetic assumptions; not measured performance",
+  "budget": 10000,
+  "risk": 0.5,
+  "before": {
+    "low": 377.08784365965647,
+    "mid": 538.4714112956559,
+    "high": 672.9226650038736,
+    "spend": 10000
+  },
+  "after": {
+    "low": 379.76815072750526,
+    "mid": 548.6287241061963,
+    "high": 687.9075628612259,
+    "spend": 10000
+  },
+  "modeledLift": 1.886323507147769,
+  "downsideLift": 0.7107911625674035,
+  "allocation": [
+    {
+      "channel": "Instagram",
+      "market": "US",
+      "min": 500,
+      "max": 6000,
+      "ceiling": 290,
+      "half": 2500,
+      "downside": 0.72,
+      "upside": 1.22,
+      "baseline": 2500,
+      "optimized": 2776,
+      "delta": 276,
+      "nextDollar": 0.0223946653357016
+    },
+    {
+      "channel": "TikTok",
+      "market": "US",
+      "min": 500,
+      "max": 5500,
+      "ceiling": 370,
+      "half": 3400,
+      "downside": 0.55,
+      "upside": 1.35,
+      "baseline": 2500,
+      "optimized": 3197,
+      "delta": 697,
+      "nextDollar": 0.02239873792376163
+    },
+    {
+      "channel": "YouTube",
+      "market": "US",
+      "min": 300,
+      "max": 4500,
+      "ceiling": 235,
+      "half": 2100,
+      "downside": 0.82,
+      "upside": 1.16,
+      "baseline": 2500,
+      "optimized": 2378,
+      "delta": -122,
+      "nextDollar": 0.02239047967483809
+    },
+    {
+      "channel": "Instagram",
+      "market": "UK",
+      "min": 200,
+      "max": 3500,
+      "ceiling": 170,
+      "half": 1400,
+      "downside": 0.75,
+      "upside": 1.25,
+      "baseline": 2500,
+      "optimized": 1649,
+      "delta": -851,
+      "nextDollar": 0.022393797482646822
+    }
+  ]
+}

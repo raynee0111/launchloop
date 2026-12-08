@@ -1,0 +1,5 @@
+# Recovery record
+
+Source: two previously uploaded `LaunchLoop (1)(1).jsx` and `LaunchLoop (1)(2).jsx` files, June 4, 2026, both 160,311 bytes, SHA-256 `47352829453a9aea7a5a97b62f28ce8bb997b9fa8a315bf726c62efbac7b87a5`. The public GitHub repository was empty when checked December 8, 2026. Restored source adapted into `src/LaunchLoop.jsx`; original raw upload is supplied separately inside `docs/original/` for provenance (not built into the app). No original git history, raw campaign dataset, or original environment configuration was available. The optional API proxy replaces direct browser calls. Explicitly mark the historical figures and sample UI as unverified demo content. Preserve attribution and check team publication rights.
+
+Enhancements added after the original project: React/Vite scaffold, local API safety boundary and response shape checks, Decision Lab, deterministic budget optimization, experiment evidence gate, JSON/CSV exports, unit tests, docs and CI. The changes are a new portfolio enhancement, not a claim these existed in the original coursework.
